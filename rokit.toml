@@ -1,0 +1,5 @@
+[tools]
+rojo = "rojo-rbx/rojo@7.6.1"
+lune = "lune-org/lune@0.10.4"
+pesde = "daimond113/pesde@0.7.3+registry.0.2.3"
+asphalt = 'jacktabscode/asphalt@1.2.0'

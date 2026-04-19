@@ -1,0 +1,14 @@
+drafts
+
+# lock files
+*.lock
+
+# pesde
+.pesde
+
+luau_packages
+lune_packages
+roblox_packages
+
+# rojo
+sourcemap.json

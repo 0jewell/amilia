@@ -1,0 +1,32 @@
+name = '0jewell/amilia'
+description = 'Sci-fi UI component pack using vide'
+version = '0.1.0'
+authors = ['0jewell']
+repository = 'https://github.com/0jewell/amilia'
+license = 'MIT'
+
+includes = ['src/*', 'LICENSE', 'pesde.toml']
+
+[target]
+environment = 'roblox'
+lib = 'src/init.luau'
+build_files = ['src']
+
+[indices]
+default = 'https://github.com/pesde-pkg/index'
+
+[scripts]
+roblox_sync_config_generator = '.pesde/scripts/roblox_sync_config_generator.luau'
+sourcemap_generator = '.pesde/scripts/sourcemap_generator.luau'
+
+[engines]
+pesde = '^0.7.1'
+lune = '^0.10.4'
+
+[dependencies]
+# ui / reactive
+vide = { name = 'alicesaidhi/vide', version = '^0.4.0' }
+
+# ci
+scripts = { name = 'pesde/scripts_rojo', version = '^0.2.0', target = 'lune' }
+rojo = { name = 'pesde/rojo', version = '^7.6.0', target = 'lune' }
