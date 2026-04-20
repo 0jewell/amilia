@@ -1,5 +1,7 @@
 local pressable = require('./pressable')
+local container = require('./container')
 local image = require('./image')
+local list = require('./list')
 local text = require('./text')
 local anchor_point = require('./anchor_point')
 
@@ -28,27 +30,36 @@ local function icon_text_button(props: icon_text_button)
             props.layout
         },
 
-        image {
-            Name = 'Icon',
-            Image = props.icon,
-            ImageColor3 = theme.color(theme.tokens.button_text),
+        container {
+            Name = 'Content',
+            Size = UDim2.new(),
+            AutomaticSize = Enum.AutomaticSize.X,
 
-            Size = UDim2.fromOffset(20, 20),
+            anchor_point(0.5, 0.5),
 
-            anchor_point(0.1, 0.5)
-        },
+            list {
+                FillDirection = Enum.FillDirection.Horizontal,
+                HorizontalAlignment = Enum.HorizontalAlignment.Center,
+                VerticalAlignment = Enum.VerticalAlignment.Center,
+                Padding = UDim.new(0, 8),
+            },
 
-        text {
-            Name = 'Label',
-            Text = props.text,
+            image {
+                Name = 'Icon',
+                Image = props.icon,
+                ImageColor3 = theme.color(theme.tokens.button_text),
+                Size = UDim2.fromOffset(16, 16),
+            },
 
-            Position = UDim2.fromOffset(24, 0),
-            Size = UDim2.new(1, -32, 1, 0),
-            AutomaticSize = Enum.AutomaticSize.None,
-            TextWrapped = false,
-
-            TextXAlignment = Enum.TextXAlignment.Center,
-            TextYAlignment = Enum.TextYAlignment.Center
+            text {
+                Name = 'Label',
+                Text = props.text,
+                Size = UDim2.new(),
+                AutomaticSize = Enum.AutomaticSize.XY,
+                TextWrapped = false,
+                TextXAlignment = Enum.TextXAlignment.Left,
+                TextYAlignment = Enum.TextYAlignment.Center
+            },
         },
     }
 end

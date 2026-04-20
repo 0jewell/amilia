@@ -1,5 +1,5 @@
 local vide = require('../../roblox_packages/vide')
-local derive, read = vide.derive, vide.read
+local derive = vide.derive
 local source, spring = vide.source, vide.spring
 
 local anchor_point = require('./anchor_point')
@@ -12,22 +12,20 @@ local list = require('./list')
 local theme = require('../modules/theme')
 
 type used<T> = T | () -> T
+type source<T> = (() -> T) & ((T) -> T)
 type layout = { [string | number]: any }
 
 type checkbox = {
     text: used<string>?,
-    toggled: (() -> boolean)?,
-    update_toggled: ((boolean) -> ())?,
+    toggled: source<boolean>?,
     layout: layout?,
 }
 
 local function checkbox(props: checkbox)
-    local internal_toggled = source(false)
-
-    local toggled = props.toggled or internal_toggled
+    local toggled = props.toggled or source(false)
 
     local transparency = derive(function()
-        return if read(toggled) then 0 else 1
+        return if toggled() then 0 else 1
     end)
 
     local indicator_transparency = spring(transparency, 0.12)
@@ -50,13 +48,7 @@ local function checkbox(props: checkbox)
             Size = UDim2.fromOffset(18, 18),
 
             activated = function()
-                local value = not read(toggled)
-
-                if props.update_toggled then
-                    props.update_toggled(value)
-                else
-                    internal_toggled(value)
-                end
+                toggled(not toggled())
             end,
 
             stroke {

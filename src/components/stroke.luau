@@ -10,7 +10,7 @@ type stroke = {
     Thickness: number?,
     BorderStrokePosition: Enum.BorderStrokePosition?,
     ApplyStrokeMode: Enum.ApplyStrokeMode?,
-    Enabled: boolean?,
+    Enabled: used<boolean>?,
 }
 
 local function stroke(props: stroke)

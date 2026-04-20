@@ -1,6 +1,6 @@
 local vide = require('../../roblox_packages/vide')
 local create, changed = vide.create, vide.changed
-local source, read = vide.source, vide.read
+local source = vide.source
 
 local anchor_point = require('./anchor_point')
 local background = require('./background')
@@ -39,7 +39,7 @@ local function slider(props: slider)
 	end
 
 	local function update(input: InputObject)
-		if not read(dragging) then
+		if not dragging() then
 			return
 		end
 
@@ -128,7 +128,7 @@ local function slider(props: slider)
 
                 layout = {
                     Size = function()
-                        return UDim2.new(read(value), 0, 1, 0)
+                        return UDim2.new(value(), 0, 1, 0)
                     end,
 
                     BackgroundTransparency = 0.2,
@@ -143,11 +143,11 @@ local function slider(props: slider)
 
                 layout = {
                     Position = function()
-                        return UDim2.fromScale(read(value), 0.5)
+                        return UDim2.fromScale(value(), 0.5)
                     end,
 
                     Size = function()
-                        return if read(dragging)
+                        return if dragging()
                             then UDim2.fromOffset(8, 8)
                             else UDim2.fromOffset(10, 10)
                     end,

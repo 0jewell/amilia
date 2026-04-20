@@ -4,10 +4,11 @@ local anchor_point = require('./anchor_point')
 
 local theme = require('../modules/theme')
 
+type used<T> = T | () -> T
 type layout = { [string | number]: any }
 
 type icon_button = {
-    icon: string,
+    icon: used<string>,
     activated: (() -> ())?,
     layout: layout?,
 }

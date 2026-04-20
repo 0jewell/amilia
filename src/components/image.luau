@@ -4,9 +4,9 @@ local create = vide.create
 type used<T> = T | () -> T
 
 type image = {
-    Image: string,
+    Image: used<string>,
     ImageColor3: used<Color3>?,
-    ImageTransparency: number?,
+    ImageTransparency: used<number>?,
     ScaleType: Enum.ScaleType?
 }
 
