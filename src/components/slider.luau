@@ -1,6 +1,6 @@
 local vide = require('../../roblox_packages/vide')
-local create, action = vide.create, vide.action
-local source, read, cleanup = vide.source, vide.read, vide.cleanup
+local create, changed = vide.create, vide.changed
+local source, read = vide.source, vide.read
 
 local anchor_point = require('./anchor_point')
 local background = require('./background')
@@ -9,36 +9,83 @@ local stroke = require('./stroke')
 
 local theme = require('../modules/theme')
 
+type source<T> = (() -> T) & ((T) -> T)
 type layout = { [string | number]: any }
 
 type slider = {
-    value: (() -> number)?,
-    update_value: ((number) -> ())?,
+    value: source<number>?,
     step: number?,
     layout: layout?,
 }
 
 local function slider(props: slider)
-    local dragging = source(false)
-    local internal_value = source(0)
+	local dragging = source(false)
 
-    local value = props.value or internal_value
-    local step = props.step
+	local track_position = source(Vector2.zero)
+	local track_size = source(Vector2.zero)
 
-    local function set_value(next_value: number)
-        local new_value = math.clamp(next_value, 0, 1)
+	local value: source<number> = props.value or source(0)
+	local step = props.step
 
-        if step then
-            new_value = math.round(new_value / step) * step
-            new_value = math.clamp(new_value, 0, 1)
-        end
+	local function set_value(next_value: number)
+		local new_value = math.clamp(next_value, 0, 1)
 
-        if props.update_value then
-            props.update_value(new_value)
-        else
-            internal_value(new_value)
-        end
-    end
+		if step then
+			new_value = math.round(new_value / step) * step
+			new_value = math.clamp(new_value, 0, 1)
+		end
+
+		value(new_value)
+	end
+
+	local function update(input: InputObject)
+		if not read(dragging) then
+			return
+		end
+
+		local input_type = input.UserInputType
+
+		local valid = input_type == Enum.UserInputType.MouseMovement
+			or input_type == Enum.UserInputType.Touch
+			or input_type == Enum.UserInputType.MouseButton1
+
+		if not valid then
+			return
+		end
+
+		local absolute_position = track_position()
+		local absolute_size = track_size()
+		local track_left = absolute_position.X
+		local track_right = track_left + absolute_size.X
+
+		if track_right <= track_left then
+			return
+		end
+
+		local percentage = math.map(input.Position.X, track_left, track_right, 0, 1)
+		set_value(percentage)
+	end
+
+	local function begin(input: InputObject)
+		local input_type = input.UserInputType
+		local valid = input_type == Enum.UserInputType.MouseButton1 or input_type == Enum.UserInputType.Touch
+
+		if not valid then
+			return
+		end
+
+		dragging(true)
+		update(input)
+	end
+
+	local function finish(input: InputObject)
+		local input_type = input.UserInputType
+		local valid = input_type == Enum.UserInputType.MouseButton1 or input_type == Enum.UserInputType.Touch
+
+		if valid then
+			dragging(false)
+		end
+	end
 
     return create 'TextButton' {
         Name = 'Slider',
@@ -49,69 +96,18 @@ local function slider(props: slider)
 
         props.layout,
 
-        action(function(_instance)
-            local instance = _instance :: GuiButton
-
-            local function update(input: InputObject)
-                if not read(dragging) then
-                    return
-                end
-
-                local input_type = input.UserInputType
-
-                local valid = input_type == Enum.UserInputType.MouseMovement
-                    or input_type == Enum.UserInputType.Touch
-                    or input_type == Enum.UserInputType.MouseButton1
-
-                if not valid then
-                    return
-                end
-
-                local track_width = instance.AbsoluteSize.X * 0.8
-                local track_left = instance.AbsolutePosition.X + instance.AbsoluteSize.X * 0.1
-
-                local delta = input.Position.X - track_left
-                local percentage = delta / math.max(track_width, 1)
-                set_value(percentage)
-            end
-
-            local function begin(input: InputObject)
-                local input_type = input.UserInputType
-                local valid = input_type == Enum.UserInputType.MouseButton1
-                    or input_type == Enum.UserInputType.Touch
-
-                if not valid then
-                    return
-                end
-
-                dragging(true)
-                update(input)
-            end
-
-            local function finish(input: InputObject)
-                local input_type = input.UserInputType
-                local valid = input_type == Enum.UserInputType.MouseButton1
-                    or input_type == Enum.UserInputType.Touch
-
-                if valid then
-                    dragging(false)
-                end
-            end
-
-            local began = instance.InputBegan:Connect(begin)
-            local changed = instance.InputChanged:Connect(update)
-            local ended = instance.InputEnded:Connect(finish)
-
-            cleanup(began)
-            cleanup(changed)
-            cleanup(ended)
-        end),
+        InputBegan = begin,
+        InputChanged = update,
+        InputEnded = finish,
 
         container {
             Name = 'Track',
             Size = UDim2.new(0.8, 0, 0, 4),
 
             anchor_point(0.5, 0.5),
+
+			changed('AbsolutePosition', track_position),
+			changed('AbsoluteSize', track_size),
 
             background {
                 flat = true,
@@ -143,7 +139,6 @@ local function slider(props: slider)
                 Name = 'Thumb',
                 flat = true,
                 color = theme.color(theme.tokens.button_text),
-
                 anchor_point(0.5, 0.5),
 
                 layout = {
