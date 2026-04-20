@@ -77,6 +77,11 @@ local function story(target)
                         text = "I'm a button",
                     },
 
+                    amilia.icon_text_button {
+                        icon = icons.settings,
+                        text = 'Icon text button',
+                    },
+
                     amilia.button {
                         text = change_theme_text,
 

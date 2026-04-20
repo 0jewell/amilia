@@ -10,6 +10,7 @@ return {
     grid = require('@self/components/grid'),
     image = require('@self/components/image'),
     icon_button = require('@self/components/icon_button'),
+    icon_text_button = require('@self/components/icon_text_button'),
     list = require('@self/components/list'),
     pressable = require('@self/components/pressable'),
     shadow = require('@self/components/shadow'),
