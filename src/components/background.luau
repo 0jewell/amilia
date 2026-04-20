@@ -19,6 +19,7 @@ local function background(props: background)
         Size = UDim2.fromScale(1, 1),
         BackgroundColor3 = props.color or theme.color(theme.tokens.window_background),
         BackgroundTransparency = 0.5,
+        ClipsDescendants = not props.flat,
 
         not props.flat and tiled_squares(),
 
