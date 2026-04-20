@@ -1,5 +1,6 @@
 local pressable = require('./pressable')
 local image = require('./image')
+local anchor_point = require('./anchor_point')
 
 local theme = require('../modules/theme')
 
@@ -26,7 +27,7 @@ local function icon_button(props: icon_button)
             ImageColor3 = theme.color(theme.tokens.button_text),
 
             Size = UDim2.fromOffset(12, 12),
-            Position = UDim2.fromOffset(4, 4),
+            anchor_point(0.5, 0.5)
         },
     }
 end
