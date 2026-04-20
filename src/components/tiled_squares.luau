@@ -2,7 +2,7 @@ local assets = require('../modules/assets')
 
 local vide = require('../../roblox_packages/vide')
 local create, indexes, changed = vide.create, vide.indexes, vide.changed
-local source, effect, derive = vide.source, vide.effect, vide.derive
+local source, derive = vide.source,  vide.derive
 
 local delta = require('./delta')
 local stroke = require('./stroke')
@@ -21,8 +21,6 @@ local function random(index: number, seed: number)
 end
 
 local function tiny_square(size: UDim2, index: number)
-    local color = source(Color3.new())
-
     local phase = random(index, 1) * math.pi * 2
     local speed = PULSE_SPEED * (0.7 + random(index, 2) * 0.9)
     local bias = random(index, 3) * math.pi * 2
@@ -32,7 +30,18 @@ local function tiny_square(size: UDim2, index: number)
         Name = 'TinySquare',
         Size = size,
         BackgroundTransparency = 0.95,
-        BackgroundColor3 = color,
+
+        BackgroundColor3 = derive(function()
+            local t = os.clock()
+            local wave_a = math.sin(t * speed + phase)
+            local wave_b = math.sin(t * (speed * 0.55) + bias)
+            local raw_shade = 0.5 + (wave_a * (1 - mix) + wave_b * mix) * 0.5
+
+            local shade = math.round(raw_shade * PULSE_STEPS) / PULSE_STEPS
+
+            delta()
+            return Color3.new(shade, shade, shade)
+        end),
 
         stroke {
             Color = theme.color(theme.tokens.stroke_primary),
@@ -48,18 +57,7 @@ local function tiny_square(size: UDim2, index: number)
             ScaleType = Enum.ScaleType.Tile,
 
             Size = UDim2.fromScale(1, 1)
-        },
-
-        effect(function()
-            delta()
-
-            local t = os.clock()
-            local wave_a = math.sin(t * speed + phase)
-            local wave_b = math.sin(t * (speed * 0.55) + bias)
-            local raw_shade = 0.5 + (wave_a * (1 - mix) + wave_b * mix) * 0.5
-            local shade = math.round(raw_shade * PULSE_STEPS) / PULSE_STEPS
-            color(Color3.new(shade, shade, shade))
-        end)
+        }
     }
 end
 
