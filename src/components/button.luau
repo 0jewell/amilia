@@ -1,5 +1,6 @@
 local pressable = require('./pressable')
 local text = require('./text')
+local anchor_point = require('./anchor_point')
 
 type used<T> = T | () -> T
 type layout = { [string | number]: any }
@@ -16,9 +17,8 @@ local function button(props: button)
 
         layout = {
             Name = 'Button',
-            Size = UDim2.fromOffset(0, 40),
-
-            AutomaticSize = Enum.AutomaticSize.X,
+            Size = UDim2.new(1, -16, 0, 40),
+            AutomaticSize = Enum.AutomaticSize.None,
 
             props.layout
         },
@@ -27,11 +27,12 @@ local function button(props: button)
             Name = 'Label',
             Text = props.text,
 
-            Position = UDim2.fromOffset(8, 0),
-            Size = UDim2.new(1, -16, 1, 0),
+            Size = UDim2.fromScale(1, 1),
             AutomaticSize = Enum.AutomaticSize.None,
-            TextWrapped = false,
 
+            anchor_point(0.5, 0.5),
+
+            TextWrapped = false,
             TextXAlignment = Enum.TextXAlignment.Center,
             TextYAlignment = Enum.TextYAlignment.Center
         },

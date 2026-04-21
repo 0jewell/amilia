@@ -3,7 +3,6 @@ local container = require('./container')
 local image = require('./image')
 local list = require('./list')
 local text = require('./text')
-local anchor_point = require('./anchor_point')
 
 local theme = require('../modules/theme')
 
@@ -23,19 +22,16 @@ local function icon_text_button(props: icon_text_button)
 
         layout = {
             Name = 'IconTextButton',
-            Size = UDim2.fromOffset(0, 40),
-
-            AutomaticSize = Enum.AutomaticSize.X,
+            Size = UDim2.new(1, -16, 0, 40),
+            AutomaticSize = Enum.AutomaticSize.None,
 
             props.layout
         },
 
         container {
             Name = 'Content',
-            Size = UDim2.new(),
-            AutomaticSize = Enum.AutomaticSize.X,
-
-            anchor_point(0.5, 0.5),
+            Size = UDim2.fromScale(1, 1),
+            AutomaticSize = Enum.AutomaticSize.None,
 
             list {
                 FillDirection = Enum.FillDirection.Horizontal,
@@ -48,14 +44,16 @@ local function icon_text_button(props: icon_text_button)
                 Name = 'Icon',
                 Image = props.icon,
                 ImageColor3 = theme.color(theme.tokens.button_text),
-                Size = UDim2.fromOffset(16, 16),
+                Size = UDim2.fromOffset(18, 18),
             },
 
             text {
                 Name = 'Label',
                 Text = props.text,
+
                 Size = UDim2.new(),
                 AutomaticSize = Enum.AutomaticSize.XY,
+
                 TextWrapped = false,
                 TextXAlignment = Enum.TextXAlignment.Left,
                 TextYAlignment = Enum.TextYAlignment.Center
