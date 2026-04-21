@@ -11,4 +11,6 @@ return {
     button_background_pressed = 'button_background_pressed',
     button_text = 'button_text',
     button_border = 'button_border',
+    textbox_stroke_hover = 'textbox_stroke_hover',
+    textbox_stroke_focused = 'textbox_stroke_focused',
 }

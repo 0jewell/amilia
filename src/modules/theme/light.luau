@@ -16,5 +16,7 @@ return {
         [tokens.button_background_pressed] = Color3.fromRGB(30, 38, 56),
         [tokens.button_text] = Color3.fromRGB(18, 24, 38),
         [tokens.button_border] = Color3.fromRGB(18, 24, 38),
+        [tokens.textbox_stroke_hover] = Color3.fromRGB(0, 0, 0),
+        [tokens.textbox_stroke_focused] = Color3.fromRGB(124, 207, 255)
     }
 }

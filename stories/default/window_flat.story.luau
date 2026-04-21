@@ -2,10 +2,12 @@ local vide = require('../../amilia/roblox_packages/vide')
 local amilia = require('../../amilia/src')
 local icons = require('../../amilia/src/modules/icons')
 
-local derive = vide.derive
+local derive, source = vide.derive, vide.source
 
 local function story(target)
 	return vide.mount(function()
+        local username = source('')
+
         local fps = derive(function()
             local delta = amilia.delta()
             local value = math.round(1 / math.max(delta, 1 / 240))
@@ -58,8 +60,8 @@ local function story(target)
 
                 amilia.window {
                     flat = true,
-
                     LayoutOrder = 2,
+                    Size = UDim2.fromOffset(200, 350),
 
                     amilia.topbar {
                         title = "Settings",
@@ -102,6 +104,11 @@ local function story(target)
 
                     amilia.slider {
                         step = 0.1,
+                    },
+
+                    amilia.textbox {
+                        text = username,
+                        placeholder = 'Username',
                     },
 
                     amilia.divider {},

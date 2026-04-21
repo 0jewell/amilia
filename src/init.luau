@@ -20,6 +20,7 @@ return {
     stroke = require('@self/components/stroke'),
     topbar = require('@self/components/topbar'),
     text = require('@self/components/text'),
+    textbox = require('@self/components/textbox'),
     tiled_squares = require('@self/components/tiled_squares'),
     window = require('@self/components/window'),
     theme = require('@self/modules/theme'),
