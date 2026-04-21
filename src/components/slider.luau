@@ -1,11 +1,12 @@
 local vide = require('../../roblox_packages/vide')
 local create, changed = vide.create, vide.changed
-local source = vide.source
+local source, derive = vide.source, vide.derive
 
 local anchor_point = require('./anchor_point')
 local background = require('./background')
 local container = require('./container')
 local stroke = require('./stroke')
+local text = require('./text')
 
 local theme = require('../modules/theme')
 
@@ -26,6 +27,15 @@ local function slider(props: slider)
 
 	local value: source<number> = props.value or source(0)
 	local step = props.step
+
+    local value_text = derive(function()
+        local formatted = string.format('%.2f', value())
+
+        formatted = string.gsub(formatted, '0+$', '')
+        formatted = string.gsub(formatted, '%.$', '')
+
+        return formatted
+    end)
 
 	local function set_value(next_value: number)
 		local new_value = math.clamp(next_value, 0, 1)
@@ -160,6 +170,46 @@ local function slider(props: slider)
                     Color = theme.color(theme.tokens.window_background),
                     Transparency = 0.2,
                     Thickness = 1,
+                },
+
+                background {
+                    Name = 'ValueTooltip',
+                    flat = true,
+
+                    layout = {
+                        Visible = dragging,
+
+                        AutomaticSize = Enum.AutomaticSize.XY,
+
+                        BackgroundTransparency = 0.15,
+                        ZIndex = 3,
+                    },
+
+                    anchor_point(0.5, -4),
+
+                    stroke {
+                        Transparency = 0.5,
+                        Thickness = 1,
+                    },
+
+                    create 'UIPadding' {
+                        PaddingTop = UDim.new(0, 4),
+                        PaddingBottom = UDim.new(0, 4),
+                        PaddingLeft = UDim.new(0, 3),
+                        PaddingRight = UDim.new(0, 3),
+                    },
+
+                    text {
+                        Text = value_text,
+
+                        AutomaticSize = Enum.AutomaticSize.XY,
+                        Position = UDim2.new(),
+                        Size = UDim2.new(),
+
+                        TextWrapped = false,
+                        TextXAlignment = Enum.TextXAlignment.Center,
+                        TextYAlignment = Enum.TextYAlignment.Center,
+                    },
                 },
             },
         },
